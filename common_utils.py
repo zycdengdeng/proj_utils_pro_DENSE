@@ -70,10 +70,16 @@ def get_scene_paths(scene_id: str) -> Dict[str, str]:
     if not scene_root:
         return {}
 
+    scene_name = os.path.basename(scene_root)
+
+    # PCD路径改为 support_info/dyn_stat_pcd 下的对应场景文件夹
+    pcd_base_dir = os.path.join(SUPPORT_INFO_DIR, "dyn_stat_pcd")
+    pcd_path = os.path.join(pcd_base_dir, scene_name)
+
     paths = {
         'root': scene_root,
-        'scene_name': os.path.basename(scene_root),
-        'pcd': os.path.join(scene_root, 'road', 'lidar', 'merged_pcd'),
+        'scene_name': scene_name,
+        'pcd': pcd_path,
         'roadside_images': os.path.join(scene_root, 'road', 'cameras'),
         'roadside_labels': os.path.join(scene_root, 'road_labels', 'interpolation_labels'),
         'vehicle_images': os.path.join(scene_root, 'car', 'images'),  # 车端GT图像
